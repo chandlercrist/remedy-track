@@ -203,3 +203,5 @@ __marimo__/
 
 # Local Django database
 db.sqlite3
+
+.venv-backup/
