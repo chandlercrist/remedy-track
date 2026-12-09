@@ -87,6 +87,51 @@ http://127.0.0.1:8000/admin/
 
 To stop the development server, press `Ctrl+C` in the terminal.
 
+
+
+## Deployment
+
+RemedyTrack is hosted on PythonAnywhere and can be accessed at:
+
+https://chanc.pythonanywhere.com
+
+The hosted application uses HTTPS and a separate SQLite database containing sample findings. Demonstration accounts are available for security analyst and IT staff users. Login credentials are provided separately.
+
+## Testing
+
+Automated tests can be executed locally using:
+
+```bash
+python manage.py test --verbosity=2
+```
+
+GitHub Actions also runs the automated tests when changes are pushed to the repository or a pull request is opened.
+
+### Test Results
+
+| Test Case | Expected Result | Actual Result |
+|---|---|---|
+| Valid login | User is authenticated | Passed |
+| Invalid login | Authentication is denied | Passed |
+| Create finding | Finding is saved | Passed |
+| Change assignment | New assignment is saved | Passed |
+| Update assigned finding | Status is updated without changing restricted fields | Passed |
+| Unauthorized modification | Request is denied | Passed |
+| Unauthorized creation | Request is denied | Passed |
+| Filter findings | Matching findings are returned | Passed |
+| Dashboard | Status counts are accurate | Passed |
+| Unauthenticated access | User is redirected to login | Passed |
+| Invalid input | Invalid data is rejected | Passed |
+| Script escaping | Script content is rendered as text | Passed |
+| Missing CSRF token | Request is denied | Passed |
+
+All 13 automated tests passed locally.
+
+## Limitations
+
+RemedyTrack is a minimum viable product designed for basic cybersecurity finding and remediation tracking. The hosted application uses SQLite and is intended for demonstration and testing rather than production use.
+
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
